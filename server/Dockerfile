@@ -15,4 +15,4 @@ EXPOSE 8000
 
 RUN chmod +x /app/entrypoint.sh
 ENTRYPOINT ["/bin/bash", "/app/entrypoint.sh"]
-CMD ["gunicorn", "--bind", ":8000", "--workers", "3", "djangoproj.wsgi"]
+CMD ["python3", "manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
