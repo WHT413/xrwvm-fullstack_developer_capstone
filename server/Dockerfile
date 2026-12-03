@@ -13,6 +13,6 @@ COPY . $APP
 
 EXPOSE 8000
 
-RUN chmod +x /app/entrypoint.sh
+RUN chmod -R 777 /app && chmod +x /app/entrypoint.sh
 ENTRYPOINT ["/bin/bash", "/app/entrypoint.sh"]
 CMD ["python3", "manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
